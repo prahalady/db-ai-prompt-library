@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 프롬프트 라이브러리 — DB손해보험 임원 전용</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0d1b2e;
+      --navy-mid: #152540;
+      --navy-light: #1e3558;
+      --gold: #c9a84c;
+      --gold-light: #e2c47a;
+      --gold-pale: #f5e9c8;
+      --cream: #faf8f3;
+      --text-primary: #1a1a2e;
+      --text-secondary: #4a5568;
+      --text-muted: #718096;
+      --border: #e2d9c8;
+      --border-dark: #c9b99a;
+      --white: #ffffff;
+      --session1: #1a4a6b;
+      --session2: #2d5a3d;
+      --session3: #5a3a6b;
+      --session4-nb: #6b3a2d;
+      --session4-gems: #2d4a6b;
+      --tag-bg: #eef2f7;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--cream);
+      color: var(--text-primary);
+      line-height: 1.7;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-logo {
+      width: 40px;
+      height: 40px;
+      background: var(--gold);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Noto Serif KR', serif;
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .header-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: -0.3px;
+    }
+
+    .header-subtitle {
+      font-size: 11px;
+      color: var(--gold-light);
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    .header-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid rgba(201,168,76,0.4);
+      background: transparent;
+      color: var(--gold-light);
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--gold);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #2a4a7a 100%);
+      color: var(--white);
+      padding: 64px 32px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: -40px;
+      width: 250px; height: 250px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--gold);
+      font-weight: 500;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-title span {
+      color: var(--gold-light);
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: rgba(255,255,255,0.75);
+      max-width: 560px;
+      margin: 0 auto 32px;
+      font-weight: 300;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold-light);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0.5px;
+    }
+
+    /* ── SEARCH & FILTER ── */
+    .controls {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 32px;
+      position: sticky;
+      top: 77px;
+      z-index: 90;
+    }
+
+    .controls-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 10px 14px 10px 40px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'Noto Sans KR', sans-serif;
+      background: var(--cream);
+      color: var(--text-primary);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    #searchInput:focus {
+      border-color: var(--navy);
+      background: var(--white);
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--text-secondary);
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .filter-chip:hover { border-color: var(--navy); color: var(--navy); }
+
+    .filter-chip.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    /* ── MAIN LAYOUT ── */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 32px 80px;
+    }
+
+    /* ── SESSION SECTION ── */
+    .session-section {
+      margin-bottom: 56px;
+    }
+
+    .session-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .session-badge {
+      padding: 6px 16px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .s1 { background: var(--session1); }
+    .s2 { background: var(--session2); }
+    .s3 { background: var(--session3); }
+    .s4nb { background: var(--session4-nb); }
+    .s4gems { background: var(--session4-gems); }
+
+    .session-title {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .session-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      text-align: right;
+    }
+
+    /* ── PROMPT GRID ── */
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));
+      gap: 20px;
+    }
+
+    /* ── PROMPT CARD ── */
+    .prompt-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prompt-card:hover {
+      box-shadow: 0 8px 32px rgba(13,27,46,0.12);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-role-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--navy);
+      background: var(--tag-bg);
+      padding: 4px 10px;
+      border-radius: 4px;
+      width: fit-content;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    .card-situation {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 7px 14px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    .copy-btn:hover { background: var(--navy-light); }
+    .copy-btn.copied { background: #2d7a4f; }
+
+    /* ── CODE BLOCK ── */
+    .card-body {
+      padding: 0;
+      flex: 1;
+    }
+
+    .prompt-code {
+      background: #0f1923;
+      color: #e8f0fe;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.75;
+      padding: 20px 22px;
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+      border: none;
+      flex: 1;
+    }
+
+    .prompt-code .kw { color: #82b1ff; }
+    .prompt-code .val { color: #a5d6a7; }
+    .prompt-code .note { color: #ffcc80; }
+    .prompt-code .comment { color: #78909c; font-style: italic; }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      text-align: center;
+      padding: 80px 32px;
+      color: var(--text-muted);
+    }
+
+    .empty-state-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+      opacity: 0.4;
+    }
+
+    .empty-state h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-secondary);
+    }
+
+    /* ── PRINCIPLE BOX ── */
+    .principle-box {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 32px 36px;
+      margin-bottom: 48px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+
+    .principle-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .principle-num {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .principle-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .principle-desc {
+      font-size: 12px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 28px 32px;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    footer strong {
+      color: var(--gold-light);
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      background: var(--navy);
+      color: var(--white);
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      z-index: 999;
+      border-left: 3px solid var(--gold);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .header-inner { padding: 14px 20px; flex-wrap: wrap; }
+      .header-nav { display: none; }
+      .hero { padding: 40px 20px 36px; }
+      .hero-stats { gap: 24px; }
+      .controls { padding: 14px 20px; top: 68px; }
+      main { padding: 28px 20px 60px; }
+      .prompt-grid { grid-template-columns: 1fr; }
+      .principle-box { padding: 24px 20px; }
+      .session-desc { display: none; }
+    }
+
+    /* ── HIDDEN ── */
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="header-logo">DB</div>
+      <div>
+        <div class="header-title">AI 프롬프트 라이브러리</div>
+        <div class="header-subtitle">DB손해보험 임원 전용 · Gemini Enterprise</div>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-btn" onclick="scrollToSection('session1')">세션 1</button>
+      <button class="nav-btn" onclick="scrollToSection('session2')">세션 2</button>
+      <button class="nav-btn" onclick="scrollToSection('session3')">세션 3</button>
+      <button class="nav-btn" onclick="scrollToSection('session4nb')">세션 4-A</button>
+      <button class="nav-btn" onclick="scrollToSection('session4gems')">세션 4-B</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Dorothy J · AI Prompt Library</div>
+  <p class="hero-desc">DB손해보험 임원 직무별 맞춤 프롬프트 모음. 복사 후 Gemini에 바로 붙여넣어 활용하십시오.</p>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">4</span>
+      <span class="stat-label">세션</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">5</span>
+      <span class="stat-label">직무</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">26</span>
+      <span class="stat-label">프롬프트</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <div class="controls-inner">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="직무명 또는 키워드로 검색..." oninput="filterCards()" />
+    </div>
+    <div class="filter-group">
+      <button class="filter-chip active" data-role="all" onclick="setRoleFilter('all', this)">전체</button>
+      <button class="filter-chip" data-role="경영기획" onclick="setRoleFilter('경영기획', this)">경영기획</button>
+      <button class="filter-chip" data-role="영업" onclick="setRoleFilter('영업', this)">영업/마케팅</button>
+      <button class="filter-chip" data-role="상품개발" onclick="setRoleFilter('상품개발', this)">상품개발/계리</button>
+      <button class="filter-chip" data-role="보상" onclick="setRoleFilter('보상', this)">보상/심사</button>
+      <button class="filter-chip" data-role="IT" onclick="setRoleFilter('IT', this)">IT/디지털</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main>
+
+  <!-- 4대 원칙 -->
+  <div class="principle-box">
+    <div class="principle-item">
+      <div class="principle-num">01</div>
+      <div class="principle-label">역할 (Persona)</div>
+      <div class="principle-desc">AI에게 전문적 역할을 부여하여 전문가 수준의 답변을 유도</div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-num">02</div>
+      <div class="principle-label">맥락 (Context)</div>
+      <div class="principle-desc">업무 배경 및 목적을 명시하여 정확한 방향 설정</div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-num">03</div>
+      <div class="principle-label">지시 (Instruction)</div>
+      <div class="principle-desc">구체적이고 명확한 요구사항을 번호 순으로 전달</div>
+    </div>
+    <div class="principle-item">
+      <div class="principle-num">04</div>
+      <div class="principle-label">형식 (Format)</div>
+      <div class="principle-desc">출력물의 형태를 지정하여 즉시 활용 가능한 결과 도출</div>
+    </div>
+  </div>
+
+  <!-- SESSION 1 -->
+  <section class="session-section" id="session1">
+    <div class="session-header">
+      <span class="session-badge s1">Session 1</span>
+      <h2 class="session-title">AI 생태계 이해 및 프롬프트 원칙</h2>
+      <span class="session-desc">경쟁사 ESG 보고서 및 실적 자료 기반 핵심 정보 추출</span>
+    </div>
+    <div class="prompt-grid" id="grid-s1">
+
+      <div class="prompt-card" data-role="경영기획" data-session="1">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">📊 경영기획 / 전략</span>
+            <div class="card-title">경쟁사 ESG 보고서 핵심 전략 추출</div>
+            <div class="card-situation">세션 1 · 경쟁사 분석</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">역할: 손해보험업계 20년 차 경영전략 컨설턴트
+맥락: 첨부된 경쟁사 ESG 보고서 기반 당사 전략 수립용 핵심 정보 추출
+지시: 다음 항목을 표로 정리
+  1) ESG 경영 핵심 전략 3가지
+  2) 환경(E) 분야 주요 지표 및 목표
+  3) 지배구조(G) 개선 주요 사항
+  4) DB손해보험 벤치마킹 필요 포인트 2가지
+형식: 마크다운 표, 각 항목 2줄 이내 요약</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="영업" data-session="1">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">📈 영업 / 마케팅</span>
+            <div class="card-title">경쟁사 채널별 실적 비교 및 틈새시장 도출</div>
+            <div class="card-situation">세션 1 · 영업 전략 수립</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">역할: 보험 영업 전략 전문가
+맥락: 첨부된 경쟁 3사 분기 실적 보고서 기반 영업 전략 수립
+지시:
+  1) 각 사 채널별(전속/GA/다이렉트) 매출 비중 비교표 작성
+  2) 전년 동기 대비 성장률 최우수 상품군 도출
+  3) 당사 영업 조직 공략 필요 틈새 시장 2가지 제안
+형식: 비교표 및 분석 코멘트, 영업 현장 적용 가능 수준</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="상품개발" data-session="1">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">🔬 상품개발 / 계리</span>
+            <div class="card-title">경쟁사 신상품 보장 범위 비교 분석</div>
+            <div class="card-situation">세션 1 · 신상품 개발 방향</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">역할: 손해보험 상품개발 및 계리 전문가
+맥락: 첨부된 경쟁사 신상품 보도자료 및 약관 분석
+지시:
+  1) 경쟁사 신상품 핵심 보장 내용 및 보험료 수준 요약
+  2) 당사 유사 상품 대비 보장 범위 차이점 3가지 도출
+  3) 시장 트렌드 반영 신상품 개발 방향 2가지 제안
+형식: 비교표 및 제안 요약, 상품위원회 보고 양식</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="보상" data-session="1">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">⚖️ 보상 / 심사(U/W)</span>
+            <div class="card-title">금감원 손해율 동향 보고서 분석</div>
+            <div class="card-situation">세션 1 · 리스크 관리</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">역할: 손해보험 언더라이팅 및 보상 심사 전문가
+맥락: 첨부된 금융감독원 보험 손해율 동향 보고서 분석
+지시:
+  1) 업계 평균 대비 DB손해보험 손해율 수준 분석
+  2) 손해율 악화 주요 원인 3가지 도출
+  3) 심사 기준 강화 필요 리스크 유형 2가지 제안
+형식: 수치 중심 분석표 및 개선 방향 요약</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="IT" data-session="1">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">💻 IT / 디지털전환</span>
+            <div class="card-title">업계 AI 도입 현황 및 Gap 분석</div>
+            <div class="card-situation">세션 1 · 디지털 전환 로드맵</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">역할: 보험 IT 및 디지털전환 전문가
+맥락: 첨부된 국내외 보험사 AI 도입 사례 보고서 분석
+지시:
+  1) 업계 AI 도입 현황 및 주요 활용 영역 정리 (표)
+  2) DB손해보험 현행 AI 도입 수준과의 격차(Gap) 분석
+  3) 6개월 내 실행 가능 AI 도입 우선순위 과제 3가지 도출
+형식: 현황 비교표 및 로드맵 요약, 경영진 보고 양식</pre>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SESSION 2 -->
+  <section class="session-section" id="session2">
+    <div class="session-header">
+      <span class="session-badge s2">Session 2</span>
+      <h2 class="session-title">리더의 일상 유틸리티 활용</h2>
+      <span class="session-desc">정보 리서치, 일정 기획, 해외 커뮤니케이션 효율화</span>
+    </div>
+    <div class="prompt-grid" id="grid-s2">
+
+      <div class="prompt-card" data-role="경영기획" data-session="2">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">📊 경영기획 / 전략</span>
+            <div class="card-title">글로벌 보험업계 AI 트렌드 리서치</div>
+            <div class="card-situation">세션 2 · 주간 경영진 회의 보고</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">역할: 경영전략 리서치 애널리스트
+맥락: 주간 경영진 회의 보고용 '글로벌 보험업계 AI 트렌드' 자료 작성
+지시:
+  1) 2025~2026년 글로벌 보험업계 AI 도입 핵심 트렌드 5가지 도출
+  2) 각 트렌드가 국내 손해보험 시장에 미칠 파급 효과 분석
+  3) DB손해보험 선제적 대응을 위한 액션 아이템 제안
+형식: 트렌드별 개조식 요약 및 표 정리, 경영진 보고 양식</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="영업" data-session="2">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">📈 영업 / 마케팅</span>
+            <div class="card-title">도쿄 재보험사 출장 일정 자동 설계</div>
+            <div class="card-situation">세션 2 · 출장 일정 기획</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">역할: 최고위급 임원 전담 비서
+맥락: 차주 월~수 일본 도쿄 출장 (목적: 주요 재보험사 미팅 2건)
+지시: 다음 제약 조건을 반영한 출장 일정표 작성
+  - 미팅: 월요일 14시, 화요일 10시 (각 2시간 소요)
+  - 숙소: 마루노우치 인근 비즈니스 호텔 (보안 및 이동 편의성 고려)
+  - 식사: 접대용 고급 일식당 1곳, 개인 식사용 식당 1곳 추천
+형식: 일자별 타임테이블 및 이동 동선 명시</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="상품개발" data-session="2">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">🔬 상품개발 / 계리</span>
+            <div class="card-title">해외 인슈어테크 컨퍼런스 영상 인사이트 도출</div>
+            <div class="card-situation">세션 2 · 신상품 기획 리서치</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">역할: 보험업계 글로벌 리서치 전문가
+맥락: 해외 인슈어테크 컨퍼런스 영상 기반 신상품 기획 인사이트 도출
+지시:
+  1) 영상 내 해외 신상품 트렌드 5가지 핵심 요약
+  2) 국내 손해보험 시장 규제 환경 고려 시 적용 가능 아이디어 3가지
+  3) 각 아이디어의 실현 가능성 및 예상 리스크 평가
+형식: 트렌드 요약 및 적용 아이디어 평가표</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="보상" data-session="2">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">⚖️ 보상 / 심사(U/W)</span>
+            <div class="card-title">Lloyd's 재보험 요율 협상 미팅 준비</div>
+            <div class="card-situation">세션 2 · 글로벌 커뮤니케이션</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">역할: 국제 비즈니스 커뮤니케이션 및 협상 전문가
+맥락: 익일 영국 Lloyd's 재보험 담당자와 화상 미팅
+      (주제: 자연재해 재보험 요율 협상)
+지시:
+  1) 미팅 오프닝 인사말 작성 (영어, 최고위급 비즈니스 격식체)
+  2) 상대방 예상 질문 5개 및 당사 방어 논리(한국어) 초안
+  3) 협상 우위 선점을 위한 객관적 데이터 포인트 3가지 제시
+형식: 섹션별 구분, 영/한 병기</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="IT" data-session="2">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">💻 IT / 디지털전환</span>
+            <div class="card-title">글로벌 인슈어테크 투자/M&A 동향 분석</div>
+            <div class="card-situation">세션 2 · IT 로드맵 반영</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">역할: IT 전략 및 디지털 트랜스포메이션 컨설턴트
+맥락: 글로벌 인슈어테크 동향 파악 및 당사 IT 로드맵 반영
+지시:
+  1) 최근 6개월 글로벌 인슈어테크 주요 투자/M&A 동향 5건 요약
+  2) 각 사례별 DB손해보험 벤치마킹 가능 기술 요소 도출
+  3) 단기(6개월), 중기(1년) 디지털 전환 우선순위 과제 제안
+형식: 사례별 요약표 및 로드맵 제안서 양식</pre>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SESSION 3 -->
+  <section class="session-section" id="session3">
+    <div class="session-header">
+      <span class="session-badge s3">Session 3</span>
+      <h2 class="session-title">구글 워크스페이스 연동 실무</h2>
+      <span class="session-desc">Gmail 사이드패널 및 구글 드라이브 연동 실무 처리</span>
+    </div>
+    <div class="prompt-grid" id="grid-s3">
+
+      <div class="prompt-card" data-role="경영기획" data-session="3">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">📊 경영기획 / 전략</span>
+            <div class="card-title">이메일 스레드 핵심 쟁점 분석 및 회신 초안</div>
+            <div class="card-situation">세션 3 · Gmail 사이드패널 활용</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">[Gmail 사이드패널 실행]
+이 이메일 스레드를 분석하여 다음 사항을 개조식으로 정리:
+1) 상대방의 핵심 요구사항 3가지 (중요도 순)
+2) 당사 미회신 및 추가 검토 필요 사항
+3) 차기 회신 시 반드시 포함해야 할 방어 논리
+4) 정중하고 단호한 비즈니스 톤의 회신 초안 작성</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="경영기획" data-session="3">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">📊 경영기획 / 전략</span>
+            <div class="card-title">임원회의 공식 안건지 자동 생성</div>
+            <div class="card-situation">세션 3 · 회의 안건 구조화</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">역할: 경영기획실 총괄 임원
+맥락: 차주 월요일 정기 임원회의 안건지 작성
+      (키워드: 4분기 실적, 자동차보험 손해율 악화,
+       AI 인프라 투자, 조직 개편, 하반기 신상품)
+지시:
+  1) 상기 키워드를 논리적 흐름에 따라 배열한 공식 안건표 작성
+  2) 총 90분 기준 안건별 적정 소요 시간 배분
+  3) 각 안건별 최고경영진 의사결정 필요 핵심 질문 1개 도출
+  4) 사전 배포용 1페이지 Executive Summary 작성
+형식: 공식 회의체 양식 표 및 요약문</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="영업" data-session="3">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">📈 영업 / 마케팅</span>
+            <div class="card-title">법인 고객 계약 갱신 조건 변경 요청 대응</div>
+            <div class="card-situation">세션 3 · 시나리오별 회신 초안</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">역할: DB손해보험 영업본부장
+맥락: 대형 법인 고객사의 계약 갱신 조건 변경
+      (보험료 인하) 요청 이메일 수신
+지시: 다음 3가지 시나리오별 회신 초안 작성
+  A) 조건 수용 (단, 타 보험상품 추가 가입 조건부)
+  B) 조건 반려 (대안: 기존 보험료 유지하되 보장 범위 미세 조정)
+  C) 판단 유보 및 대면 최고위급 미팅 제안
+형식: 각 시나리오별 4~5문장, 최고위급 비즈니스 정중체</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="상품개발" data-session="3">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">🔬 상품개발 / 계리</span>
+            <div class="card-title">신상품 기획안 논리적 결함 검토</div>
+            <div class="card-situation">세션 3 · 구글 드라이브 연동</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">@구글드라이브 "2025년 신상품 개발 기획안.docx" 참조:
+1) 현 기획안 내 시장 조사 데이터 및 통계적 근거가
+   미흡한 항목 3가지 도출
+2) 각 미흡 항목 보완을 위해 필요한 외부 데이터 소스 제안
+3) 기획안의 논리적 결함 및 리스크 요인 2가지 지적
+형식: 항목별 분석 및 보완 지시사항 개조식 요약</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="보상" data-session="3">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">⚖️ 보상 / 심사(U/W)</span>
+            <div class="card-title">고액 보상 이의제기 공식 답변 초안</div>
+            <div class="card-situation">세션 3 · 컴플라이언스 준수 대응</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">역할: 손해보험 보상 심사 최고 책임자
+맥락: 고액 보상 청구 건에 대한 고객의 강성 이의제기 이메일 수신
+지시:
+  1) 고객 이의제기의 핵심 쟁점 3가지 요약
+  2) 당사 면책/감액 결정의 명확한 약관적, 법적 근거 매핑
+  3) 고객 발송용 공식 답변 초안 작성
+     (컴플라이언스 준수, 감정적 대응 배제)
+형식: 쟁점-근거 매핑표 및 공식 답변 초안</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="IT" data-session="3">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">💻 IT / 디지털전환</span>
+            <div class="card-title">SI 업체 일정 지연 협의 이메일 분석</div>
+            <div class="card-situation">세션 3 · 프로젝트 관리</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">역할: IT 프로젝트 총괄 책임자
+맥락: 외부 SI 업체와의 차세대 시스템 개발
+      일정 지연 관련 협의 이메일 스레드
+지시:
+  1) 현재까지 양사 간 합의 완료된 마일스톤 정리
+  2) 미합의 쟁점 및 귀책 사유 분석
+  3) 차주 임원급 킥오프 미팅 전 사전 점검 체크리스트 도출
+형식: 현황 요약표 및 점검 체크리스트</pre>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SESSION 4-A: NotebookLM -->
+  <section class="session-section" id="session4nb">
+    <div class="session-header">
+      <span class="session-badge s4nb">Session 4-A</span>
+      <h2 class="session-title">NotebookLM — 환각 방지 문서 분석</h2>
+      <span class="session-desc">업로드된 문서 기반 무결성 확보 분석</span>
+    </div>
+    <div class="prompt-grid" id="grid-s4nb">
+
+      <div class="prompt-card" data-role="경영기획" data-session="4nb">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">📊 경영기획 / 전략</span>
+            <div class="card-title">경쟁 3사 연차보고서 전략 키워드 비교</div>
+            <div class="card-situation">세션 4-A · NotebookLM 문서 분석</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">[NotebookLM 내 경쟁 3사 연차보고서 업로드 완료 상태]
+업로드된 3개사 연차보고서 기반 다음 사항 비교 분석:
+1) 각 사별 핵심 경영 전략 키워드 5개 추출
+2) 3사 공통 강조 전략 방향 도출
+3) DB손해보험 차별화 가능 전략 포인트 2가지 제안
+※ 반드시 업로드된 문서 내용만을 근거로 작성할 것.</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="영업" data-session="4nb">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">📈 영업 / 마케팅</span>
+            <div class="card-title">자동차보험 약관 우위/열위 조항 비교</div>
+            <div class="card-situation">세션 4-A · 약관 교차 검증</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">[NotebookLM 내 당사 및 경쟁사 자동차보험 약관 업로드 완료]
+업로드된 2개 약관(당사 vs 경쟁사) 비교 분석:
+1) 보장 범위 상이 항목 리스트업
+2) 당사 약관 기준 우위/열위 조항 분류
+3) 고객 관점 핵심 차별화 포인트 TOP 3 도출
+4) 영업 현장 배포용 비교 요약표 작성
+※ 업로드된 약관 문서 내용만을 근거로 작성할 것.</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="상품개발" data-session="4nb">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">🔬 상품개발 / 계리</span>
+            <div class="card-title">3개 RFP 교차 분석 및 개발 우선순위 도출</div>
+            <div class="card-situation">세션 4-A · RFP 비교 검증</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">[NotebookLM 내 3개 고객사 RFP 업로드 완료 상태]
+업로드된 3개 제안요청서(RFP) 교차 분석:
+1) 3개 RFP 공통 요구 시스템 기능 TOP 10 도출
+2) 각 RFP별 고유 요구 기능 분류
+3) 기술 난이도 및 비즈니스 임팩트 고려 개발 우선순위 제안
+4) 제안서 작성 시 필수 강조 차별화 포인트 3가지
+※ 반드시 업로드된 문서 내용만을 근거로 작성할 것.</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="보상" data-session="4nb">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">⚖️ 보상 / 심사(U/W)</span>
+            <div class="card-title">금융위원회 가이드라인 컴플라이언스 체크리스트</div>
+            <div class="card-situation">세션 4-A · 규제 문서 분석</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">[NotebookLM 내 금융위원회 최신 가이드라인 업로드 완료]
+업로드된 금융위원회 가이드라인 문서 분석:
+1) 당사 보상 심사 업무 직접 연관 조항 추출
+2) 각 조항별 당사 현행 준수 여부 점검용 체크리스트 작성
+3) 시행일 기준 긴급도 순 정렬
+4) 항목별 유관 부서 매핑
+※ 문서에 명시된 내용만을 근거로 작성할 것.</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="IT" data-session="4nb">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">💻 IT / 디지털전환</span>
+            <div class="card-title">IT 시스템 제안서 기술 리스크 검토</div>
+            <div class="card-situation">세션 4-A · 계약 전 기술 검증</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">[NotebookLM 내 IT 시스템 제안서 및 기술 명세서 업로드 완료]
+업로드된 제안서 및 기술 명세서 검토:
+1) 제안 기술 스택의 당사 현행 인프라 호환성 평가
+2) 명세서 내 모호하거나 추가 검증 필요 항목 도출
+3) 본계약 체결 전 필수 협의 필요 기술적 리스크 3가지
+※ 업로드된 문서 내용만을 근거로 작성할 것.</pre>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SESSION 4-B: Gems -->
+  <section class="session-section" id="session4gems">
+    <div class="session-header">
+      <span class="session-badge s4gems">Session 4-B</span>
+      <h2 class="session-title">Gems — 맞춤형 AI 에이전트 구축</h2>
+      <span class="session-desc">반복 업무 표준화를 위한 시스템 프롬프트 설정</span>
+    </div>
+    <div class="prompt-grid" id="grid-s4gems">
+
+      <div class="prompt-card" data-role="경영기획" data-session="4gems">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">📊 경영기획 / 전략</span>
+            <div class="card-title">주간 경영 보고서 자동 생성 에이전트</div>
+            <div class="card-situation">세션 4-B · Gems 시스템 프롬프트</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">[Gems 시스템 프롬프트 설정]
+역할: DB손해보험 주간 경영 보고서 작성 총괄
+작동 방식: 사용자가 금주 핵심 이슈 키워드 입력 시,
+다음 구조로 보고서 초안 작성
+  - 금주 핵심 요약 (Executive Summary, 3줄)
+  - 주요 이슈별 현황 및 대응 방향 (표 형식)
+  - 최고경영진 의사결정 필요 사항
+  - 차주 주요 일정 및 예상 리스크
+형식: A4 1장 분량, 마크다운 표 활용, 최고위급 보고용 격식체</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="영업" data-session="4gems">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">📈 영업 / 마케팅</span>
+            <div class="card-title">B2B 제안서 방어 논리 생성 에이전트</div>
+            <div class="card-situation">세션 4-B · Gems 시스템 프롬프트</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">[Gems 시스템 프롬프트 설정]
+역할: DB손해보험 B2B 영업 제안서 방어 전략 총괄
+작동 방식: 사용자가 제안서 핵심 내용 입력 시,
+1) 고객사 예상 질의 10개 도출 (난이도 상/중/하 분류)
+2) 각 질의별 모범 답변 (3~5문장, 객관적 수치 포함)
+3) 답변 시 활용할 당사 핵심 경쟁우위 포인트 제시
+톤앤매너: 전문적이고 신뢰감 있는 비즈니스 격식체</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="상품개발" data-session="4gems">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">🔬 상품개발 / 계리</span>
+            <div class="card-title">신상품 기획안 표준화 에이전트</div>
+            <div class="card-situation">세션 4-B · Gems 시스템 프롬프트</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">[Gems 시스템 프롬프트 설정]
+역할: 손해보험 신상품 기획 총괄
+작동 방식: 사용자가 신상품 아이디어 단편 입력 시,
+다음 공식 양식으로 정형화
+  [상품명 (가칭)]
+  - 기획 의도 (1줄 요약):
+  - 타겟 고객군 및 페인포인트:
+  - 핵심 보장 내용 및 차별화 요소:
+  - 예상 손해율 및 보험료 수준:
+  - 금융당국 규제 및 계리적 검토 필요 사항:
+형식: 상품위원회 공식 보고 양식 준수</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="보상" data-session="4gems">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">⚖️ 보상 / 심사(U/W)</span>
+            <div class="card-title">강성 민원 대응 에이전트</div>
+            <div class="card-situation">세션 4-B · Gems 시스템 프롬프트</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">[Gems 시스템 프롬프트 설정]
+역할: DB손해보험 보상 민원 대응 총괄 책임자
+작동 방식: 사용자가 민원 원문 입력 시,
+1) 민원 핵심 쟁점 분류 (보장 범위 / 금액 / 절차 등)
+2) 당사 대응 논리를 뒷받침하는 약관 및 법적 근거 추출
+3) 대고객 공식 답변 초안 작성
+   (컴플라이언스 준수, 정중하되 단호한 톤)
+4) 유사 민원 재발 방지용 내부 프로세스 개선안 1가지 제안
+⚠ 근거 없는 과실 인정이나 보상 약속 절대 금지</pre>
+        </div>
+      </div>
+
+      <div class="prompt-card" data-role="IT" data-session="4gems">
+        <div class="card-header">
+          <div class="card-meta">
+            <span class="card-role-tag">💻 IT / 디지털전환</span>
+            <div class="card-title">신기술 도입 타당성 검토 에이전트</div>
+            <div class="card-situation">세션 4-B · Gems 시스템 프롬프트</div>
+          </div>
+          <button class="copy-btn" onclick="copyPrompt(this)">복사</button>
+        </div>
+        <div class="card-body">
+          <pre class="prompt-code">[Gems 시스템 프롬프트 설정]
+역할: IT 신기술 도입 타당성 검토 총괄
+작동 방식: 사용자가 검토 대상 기술/솔루션명 입력 시,
+1) 기술 개요 및 핵심 기능 요약
+2) 금융/보험업계 타사 도입 사례 및 기대 효과
+3) 당사 도입 시 예상되는 보안/기술적 리스크 3가지
+4) 최종 의사결정을 위한 핵심 체크포인트 5가지
+형식: 경영진 보고용 1페이지 요약 (Executive Summary) 구조</pre>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EMPTY STATE -->
+  <div id="emptyState" class="empty-state hidden">
+    <div class="empty-state-icon">🔍</div>
+    <h3>검색 결과가 없습니다</h3>
+    <p>다른 키워드 또는 직무 필터를 선택해 주십시오.</p>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div>DB손해보험 임원 대상 생성형 AI 교육 프롬프트 라이브러리</div>
+  <div>Gemini Enterprise 환경 전용 · 개인정보 비식별화 후 사용 필수</div>
+  <div style="margin-top:8px;">© 2025 <strong>Dorothy J</strong> · All rights reserved.</div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">프롬프트가 클립보드에 복사되었습니다.</div>
+
+<script>
+  let currentRole = 'all';
+
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function setRoleFilter(role, btn) {
+    currentRole = role;
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    filterCards();
+  }
+
+  function filterCards() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    const cards = document.querySelectorAll('.prompt-card');
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const role = card.dataset.role;
+      const text = card.innerText.toLowerCase();
+
+      const roleMatch = currentRole === 'all' || role.includes(currentRole);
+      const textMatch = !query || text.includes(query);
+
+      if (roleMatch && textMatch) {
+        card.classList.remove('hidden');
+        visibleCount++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    // 섹션 헤더 표시/숨김
+    document.querySelectorAll('.session-section').forEach(section => {
+      const visibleCards = section.querySelectorAll('.prompt-card:not(.hidden)');
+      section.style.display = visibleCards.length === 0 ? 'none' : '';
+    });
+
+    document.getElementById('emptyState').classList.toggle('hidden', visibleCount > 0);
+  }
+
+  function copyPrompt(btn) {
+    const pre = btn.closest('.prompt-card').querySelector('.prompt-code');
+    const text = pre.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '완료 ✓';
+      btn.classList.add('copied');
+      showToast();
+      setTimeout(() => {
+        btn.textContent = '복사';
+        btn.classList.remove('copied');
+      }, 2000);
+    }).catch(() => {
+      // fallback
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      btn.textContent = '완료 ✓';
+      btn.classList.add('copied');
+      showToast();
+      setTimeout(() => {
+        btn.textContent = '복사';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+
+  function showToast() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+  }
+</script>
+</body>
+</html>
